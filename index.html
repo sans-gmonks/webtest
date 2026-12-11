@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opening Google Play…</title>
+  <meta name="robots" content="noindex">
+  <!-- If JavaScript is off, go straight to the Play Store web page -->
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=https://play.google.com/store/apps/details?id=com.psg.zombie.war.real.shooting.game">
+  </noscript>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #0f1115; color: #e8eaed; text-align: center; padding: 24px;
+    }
+    .box { max-width: 360px; width: 100%; }
+    .spinner {
+      width: 44px; height: 44px; margin: 0 auto 20px;
+      border: 4px solid #2a2e36; border-top-color: #01875f;
+      border-radius: 50%; animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    h1 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+    p  { font-size: 14px; color: #9aa0a6; margin: 0 0 24px; line-height: 1.5; }
+    a.btn {
+      display: block; padding: 14px 20px; border-radius: 10px;
+      background: #01875f; color: #fff; font-weight: 600; font-size: 16px;
+      text-decoration: none;
+    }
+    a.btn:active { background: #016b4c; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="spinner"></div>
+    <h1>Opening Google Play…</h1>
+    <p>If the Play Store doesn't open automatically, tap the button below.</p>
+    <a id="openBtn" class="btn" href="https://play.google.com/store/apps/details?id=com.psg.zombie.war.real.shooting.game">Open in Play Store</a>
+  </div>
+
+  <script>
+    (function () {
+      var PKG = "com.psg.zombie.war.real.shooting.game";
+      var WEB_URL = "https://play.google.com/store/apps/details?id=" + PKG;
+      // Android intent: opens the Play Store app directly; Chrome falls back to WEB_URL if it can't
+      var INTENT_URL = "intent://details?id=" + PKG +
+        "#Intent;scheme=market;package=com.android.vending;" +
+        "S.browser_fallback_url=" + encodeURIComponent(WEB_URL) + ";end";
+
+      var ua = navigator.userAgent || "";
+      var isAndroid = /android/i.test(ua);
+
+      if (isAndroid) {
+        // Button also uses the intent so a manual tap opens the app
+        document.getElementById("openBtn").href = INTENT_URL;
+
+        window.location.href = INTENT_URL;
+
+        // Safety net for in-app browsers (Instagram, Facebook, etc.) that block intents
+        setTimeout(function () {
+          if (!document.hidden) window.location.href = WEB_URL;
+        }, 2500);
+      } else {
+        // iPhone / desktop: no Play Store app, so open the Play Store web page
+        window.location.replace(WEB_URL);
+      }
+    })();
+  </script>
+</body>
+</html>
